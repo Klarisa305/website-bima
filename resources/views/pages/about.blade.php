@@ -63,61 +63,74 @@
         <div class="section-header centered">
             <span class="eyebrow">OUR TEAM</span>
             <h2>Struktur <span>Organisasi</span></h2>
-            <p>Tim yang bekerja bersama, mencapai tujuan perusahaan.</p>
+            <p>Struktur kepemimpinan dan tim profesional CV Bima Technologies.</p>
         </div>
 
-        <div class="organization">
-            <!-- LEVEL 1: DIREKTUR -->
-            <div class="org-level">
-                <div class="person main-person">
-                    <div class="avatar">DU</div>
-                    <h3>Bayu Raharjo S.Kom</h3>
-                    <p>Direktur Utama</p>
-                </div>
-            </div>
+        <div class="org-scroll-hint">
+            <span>&larr; Geser untuk melihat struktur organisasi lengkap &rarr;</span>
+        </div>
 
-            <div class="org-line"></div>
+        <div class="org-tree-wrapper">
+            <div class="org-tree">
+                <ul>
+                    <li>
+                        <!-- LEVEL 1: DIREKTUR -->
+                        <div class="person main-person">
+                            <div class="avatar">BR</div>
+                            <h3>Bp Bayu Raharjo</h3>
+                            <span class="role-badge">Direktur</span>
+                        </div>
 
-            <!-- LEVEL 2: MANAGERS -->
-            <div class="org-grid">
-                <div class="person">
-                    <div class="avatar">MO</div>
-                    <h3>Nama Manager</h3>
-                    <p>Manager Operasional</p>
-                </div>
+                        <!-- LEVEL 2: DUA CABANG -->
+                        <ul>
+                            <!-- CABANG KIRI: Official SPV & HR -->
+                            <li>
+                                <div class="person">
+                                    <div class="avatar">NU</div>
+                                    <h3>Nadya Ulhaq</h3>
+                                    <span class="role-badge">Official SPV &amp; HR</span>
+                                </div>
+                            </li>
 
-                <div class="person">
-                    <div class="avatar">MT</div>
-                    <h3>Nama Teknisi</h3>
-                    <p>Manager Teknologi</p>
-                </div>
+                            <!-- CABANG KANAN: Commercial SPU & Subordinates -->
+                            <li class="branch-leader">
+                                <div class="person leader-person">
+                                    <div class="avatar">AK</div>
+                                    <h3>Andre Krisna Pratama</h3>
+                                    <span class="role-badge">Commercial SPU, Infrastruktur</span>
+                                    <span class="role-sub">ISP Team Leader</span>
+                                </div>
 
-                <div class="person">
-                    <div class="avatar">KA</div>
-                    <h3>Nama Admin</h3>
-                    <p>Kepala Administrasi</p>
-                </div>
-            </div>
+                                <!-- LEVEL 3: TIGA BAWAHAN ANDRE -->
+                                <ul>
+                                    <li>
+                                        <div class="person sub-person">
+                                            <div class="avatar">NI</div>
+                                            <h3>Nabila Indah Palupi</h3>
+                                            <span class="role-badge">Administrasi</span>
+                                        </div>
+                                    </li>
 
-            <!-- LEVEL 3: STAFF -->
-            <div class="org-grid">
-                <div class="person">
-                    <div class="avatar">ST</div>
-                    <h3>Staff Teknologi</h3>
-                    <p>Technology Team</p>
-                </div>
+                                    <li>
+                                        <div class="person sub-person">
+                                            <div class="avatar">MA</div>
+                                            <h3>Mudrik Azzain</h3>
+                                            <span class="role-badge">Teknisi LSP</span>
+                                        </div>
+                                    </li>
 
-                <div class="person">
-                    <div class="avatar">SA</div>
-                    <h3>Staff Admin</h3>
-                    <p>Administration</p>
-                </div>
-
-                <div class="person">
-                    <div class="avatar">CS</div>
-                    <h3>Customer Service</h3>
-                    <p>Customer Support</p>
-                </div>
+                                    <li>
+                                        <div class="person sub-person">
+                                            <div class="avatar">FA</div>
+                                            <h3>FARIS</h3>
+                                            <span class="role-badge">LSP</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
