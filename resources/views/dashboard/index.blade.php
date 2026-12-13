@@ -1,113 +1,103 @@
 @extends('layouts.dashboard')
 
 @section('title', 'Dashboard - CV BIMA TECHNOLOGIES')
+@section('page-title', 'Ringkasan')
 
 @section('content')
-    <main class="dashboard">
-        <!-- HEADER -->
-        <div class="dashboard-header">
-            <span class="label">COMPANY DASHBOARD</span>
-            <h1>
-                Selamat Datang, <span id="welcomeUser">Admin</span> 👋
-            </h1>
-            <p>Kelola informasi dan dokumen internal CV BIMA TECHNOLOGIES.</p>
+    <div class="cms-page-heading">
+        <div>
+            <div class="page-pretitle">RINGKASAN WEBSITE</div>
+            <h1 class="page-title">Selamat datang, {{ auth()->user()->name }}</h1>
+            <p class="text-secondary">Kelola konten dan data website Bima Technologies dari satu tempat.</p>
         </div>
+        <a class="btn btn-primary" href="{{ route('home') }}" target="_blank" rel="noopener">Lihat Website</a>
+    </div>
 
-        <!-- ================= STATISTIK ================= -->
-        <div class="stat-grid">
-            <div class="stat-card">
-                <span>PROJECT</span>
-                <strong>12</strong>
-            </div>
-
-            <div class="stat-card">
-                <span>PARTNER</span>
-                <strong>8</strong>
-            </div>
-
-            <div class="stat-card">
-                <span>DOKUMEN</span>
-                <strong id="documentCount">0</strong>
-            </div>
-
-            <div class="stat-card">
-                <span>STATUS</span>
-                <strong class="status-online">ONLINE</strong>
+    <div class="row row-cards mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="card dashboard-stat">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="subheader">Proyek</div>
+                            <div class="h1 mb-1">{{ $projectCount }}</div>
+                            <div class="text-secondary">Data portofolio website</div>
+                        </div>
+                        <span class="cms-stat-icon bg-blue-lt">↗</span>
+                    </div>
+                    <a class="stretched-link" href="{{ route('dashboard.projects.index') }}" aria-label="Kelola data proyek"></a>
+                </div>
             </div>
         </div>
 
-        <!-- ================= DOCUMENT CENTER ================= -->
-        <section class="dashboard-document-section">
-            <div class="document-header">
-                <div>
-                    <span class="label">DOCUMENT CENTER</span>
-                    <h2>Dokumen Perusahaan</h2>
-                    <p>Masukkan dan kelola dokumen perusahaan melalui dashboard.</p>
-                </div>
-
-                <div class="document-count-box">
-                    <span>TOTAL DOKUMEN</span>
-                    <strong id="documentCountLarge">0</strong>
-                </div>
-            </div>
-
-            <!-- FORM UPLOAD -->
-            <div class="document-upload-box">
-                <div class="upload-title">
-                    <div class="upload-icon">+</div>
-                    <div>
-                        <h3>Masukkan Dokumen</h3>
-                        <p>PDF, DOC, DOCX, XLS, XLSX, JPG, PNG</p>
-                    </div>
-                </div>
-
-                <form id="documentForm">
-                    @csrf
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="documentName">Nama Dokumen</label>
-                            <input type="text" id="documentName" placeholder="Contoh: Proposal Kerja Sama" required>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card dashboard-stat">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="subheader">Mitra</div>
+                            <div class="h1 mb-1">{{ $partnerCount }}</div>
+                            <div class="text-secondary">Data kerja sama</div>
                         </div>
-
-                        <div class="form-group">
-                            <label for="documentType">Jenis Dokumen</label>
-                            <select id="documentType">
-                                <option value="Proposal">Proposal</option>
-                                <option value="Laporan">Laporan</option>
-                                <option value="Kerja Sama">Kerja Sama</option>
-                                <option value="Surat">Surat</option>
-                                <option value="Dokumen Lainnya">Dokumen Lainnya</option>
-                            </select>
-                        </div>
+                        <span class="cms-stat-icon bg-green-lt">◎</span>
                     </div>
-
-                    <div class="form-group">
-                        <label for="documentFile">Pilih File</label>
-                        <input type="file" id="documentFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" required>
-                    </div>
-
-                    <button type="submit" class="btn">+ Masukkan Dokumen</button>
-                </form>
-
-                <div id="documentResult" class="document-result"></div>
-            </div>
-
-            <!-- LIST DOKUMEN -->
-            <div class="document-list-section">
-                <div class="document-list-header">
-                    <div>
-                        <span class="label">FILE PERUSAHAAN</span>
-                        <h2>Dokumen Tersimpan</h2>
-                    </div>
-
-                    <button type="button" class="clear-document-btn" onclick="clearAllDocuments()">
-                        Hapus Semua
-                    </button>
+                    <a class="stretched-link" href="{{ route('dashboard.partners.index') }}" aria-label="Kelola data mitra"></a>
                 </div>
-
-                <!-- LIST AKAN MUNCUL DI SINI DARI JS -->
-                <div id="documentList" class="document-list"></div>
             </div>
-        </section>
-    </main>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="card dashboard-stat">
+                <div class="card-body">
+                    <div class="subheader">Konten</div>
+                    <div class="h1 mb-1">{{ count(config('cms.pages')) }}</div>
+                    <div class="text-secondary">Bagian website dapat diedit</div>
+                    <a class="stretched-link" href="{{ route('dashboard.content.edit', 'home') }}" aria-label="Edit konten website"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="card dashboard-stat">
+                <div class="card-body">
+                    <div class="subheader">Tema</div>
+                    <div class="h1 mb-1">Aktif</div>
+                    <div class="text-secondary">Warna website tersimpan</div>
+                    <a class="stretched-link" href="{{ route('dashboard.theme.edit') }}" aria-label="Ubah tema website"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-cards">
+        <div class="col-lg-7">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h2 class="card-title">Kelola Halaman Website</h2>
+                </div>
+                <div class="list-group list-group-flush">
+                    @foreach (['home' => 'Home', 'about' => 'About', 'project' => 'Halaman Proyek', 'kerjasama' => 'Kerja Sama', 'footer' => 'Footer & Kontak'] as $page => $label)
+                        <a class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" href="{{ route('dashboard.content.edit', $page) }}">
+                            <span>{{ $label }}</span>
+                            <span class="text-secondary">Edit konten →</span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h2 class="card-title">Akses Cepat</h2>
+                </div>
+                <div class="card-body d-grid gap-2">
+                    <a class="btn btn-outline-primary" href="{{ route('dashboard.projects.index') }}">Tambah atau ubah proyek</a>
+                    <a class="btn btn-outline-primary" href="{{ route('dashboard.partners.index') }}">Tambah atau ubah mitra</a>
+                    <a class="btn btn-outline-primary" href="{{ route('dashboard.theme.edit') }}">Atur warna tema</a>
+                    <a class="btn btn-outline-secondary" href="{{ route('dashboard.dokumen') }}">Buka dokumen internal</a>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection

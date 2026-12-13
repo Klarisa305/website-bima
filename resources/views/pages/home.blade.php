@@ -3,92 +3,103 @@
 @section('title', 'Home - CV BIMA TECHNOLOGIES')
 
 @section('content')
+    @php
+        $heroStats = [];
+        $achievementStats = [];
+        $features = [];
+        $services = [];
+        $testimonials = [];
+        $categoryLabels = [
+            'web' => 'WEB & SISTEM',
+            'digital' => 'DIGITAL SYSTEM',
+            'monitoring' => 'SMART MONITORING',
+            'support' => 'IT SUPPORT & INFRA',
+        ];
 
-    {{-- ================= HERO ================= --}}
+        for ($index = 1; $index <= 4; $index++) {
+            $heroStats[] = [
+                'value' => $content["hero_stat_{$index}_value"],
+                'label' => $content["hero_stat_{$index}_label"],
+                'description' => $content["hero_stat_{$index}_description"],
+            ];
+            $achievementStats[] = [
+                'value' => $content["achievement_{$index}_value"],
+                'label' => $content["achievement_{$index}_label"],
+                'description' => $content["achievement_{$index}_description"],
+            ];
+        }
+
+        for ($index = 1; $index <= 3; $index++) {
+            $features[] = [
+                'number' => $content["feature_{$index}_number"],
+                'title' => $content["feature_{$index}_title"],
+                'description' => $content["feature_{$index}_description"],
+            ];
+            $testimonials[] = [
+                'quote' => $content["testimonial_{$index}_quote"],
+                'initials' => $content["testimonial_{$index}_initials"],
+                'name' => $content["testimonial_{$index}_name"],
+                'location' => $content["testimonial_{$index}_location"],
+            ];
+        }
+
+        for ($index = 1; $index <= 6; $index++) {
+            $services[] = [
+                'title' => $content["service_{$index}_title"],
+                'description' => $content["service_{$index}_description"],
+                'bullets' => preg_split('/\R/', $content["service_{$index}_bullets"], -1, PREG_SPLIT_NO_EMPTY),
+            ];
+        }
+    @endphp
+
     <div class="hero-region">
         <div class="hero">
             <div class="hero-topline">
-                <span>PROFESSIONAL • INNOVATIVE • TRUSTED</span>
-                <span>EST. 2016 · JEMBER, JAWA TIMUR</span>
+                <span>{{ $content['hero_kicker_left'] }}</span>
+                <span>{{ $content['hero_kicker_right'] }}</span>
             </div>
 
             <div class="hero-copy">
                 <h1>
-                    Membangun<br>
-                    Solusi <span>Digital</span><br>
-                    Masa Depan
+                    {{ $content['hero_title_line_1'] }}<br>
+                    {{ $content['hero_title_line_2'] }} <span>{{ $content['hero_title_highlight'] }}</span><br>
+                    {{ $content['hero_title_line_3'] }}
                 </h1>
 
                 <div class="hero-aside">
-                    <p>
-                        CV BIMA TECHNOLOGIES adalah perusahaan teknologi informasi dan pengembangan solusi digital yang berfokus pada inovasi dan kualitas.
-                    </p>
+                    <p>{{ $content['hero_description'] }}</p>
                     <a href="{{ route('about') }}" class="pill-link">
-                        Tentang Kami
+                        {{ $content['hero_cta'] }}
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </a>
                 </div>
             </div>
 
-            {{-- Stats strip --}}
             <div class="hero-stats">
-                <div class="hero-stat">
-                    <div class="hero-stat-num">10+</div>
-                    <div class="hero-stat-label">Tahun Pengalaman</div>
-                    <div class="hero-stat-desc">Berdiri sejak 2016</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-num">28+</div>
-                    <div class="hero-stat-label">Mitra Instansi</div>
-                    <div class="hero-stat-desc">Pemda, Polres, RS &amp; Universitas</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-num">25+</div>
-                    <div class="hero-stat-label">Produk &amp; Solusi</div>
-                    <div class="hero-stat-desc">Sistem informasi hingga infrastruktur</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-num">100%</div>
-                    <div class="hero-stat-label">Komitmen Layanan</div>
-                    <div class="hero-stat-desc">Dukungan purna jual aktif</div>
-                </div>
+                @foreach ($heroStats as $stat)
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">{{ $stat['value'] }}</div>
+                        <div class="hero-stat-label">{{ $stat['label'] }}</div>
+                        <div class="hero-stat-desc">{{ $stat['description'] }}</div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
 
-    {{-- ================= LOGO MARQUEE ================= --}}
     <section class="logo-marquee-section">
         <div class="marquee-wrapper">
             <div class="marquee-track">
-                @php
-                    $partnerLogos = [
-                        'logo jemberr.png',
-                        'pasuruan.png',
-                        'Lambang_Kabupaten_Sleman.png',
-                        'polres jember.png',
-                        'kejaksaan.png',
-                        'dinas.png',
-                        'kominfo.jpg',
-                        'unej.png',
-                        'ut.png',
-                        'bangkesbangpol.jpg',
-                        'polres waringin.jpg',
-                        'komisi.jpg',
-                        'kesehatan jember.jpg',
-                        'kalisat.jpg',
-                        'porong.jpg',
-                        'pdam.jpg',
-                        'dpm.jpg',
-                        'sariguna.png',
-                        'tempurejo.jpg',
-                        'grand.jpg',
-                    ];
-                @endphp
-                @for ($i = 0; $i < 2; $i++)
-                    <div class="marquee-group" @if($i === 1) aria-hidden="true" @endif>
-                        @foreach ($partnerLogos as $logoImg)
+                @for ($group = 0; $group < 2; $group++)
+                    <div class="marquee-group" @if ($group === 1) aria-hidden="true" @endif>
+                        @foreach ($partners->filter(fn ($partner) => $partner->logo_path) as $partner)
+                            @php
+                                $logoUrl = str_starts_with($partner->logo_path, 'image/')
+                                    ? asset($partner->logo_path)
+                                    : \Illuminate\Support\Facades\Storage::disk('public')->url($partner->logo_path);
+                            @endphp
                             <div class="logo-marquee-item">
-                                <img src="{{ asset('image/' . $logoImg) }}" alt="Partner Logo">
+                                <img src="{{ $logoUrl }}" alt="{{ $partner->name }}">
                             </div>
                         @endforeach
                     </div>
@@ -97,233 +108,155 @@
         </div>
     </section>
 
-    {{-- ================= ABOUT SINGKAT ================= --}}
     <section class="section">
         <div class="about-intro-grid">
             <div class="about-intro-label">
-                <span class="eyebrow">TENTANG KAMI</span>
+                <span class="eyebrow">{{ $content['intro_eyebrow'] }}</span>
             </div>
             <div class="about-intro-content">
-                <h2>Partner Teknologi <span>Terpercaya</span> Anda</h2>
-                <p>Kami menyediakan berbagai solusi teknologi dan layanan digital untuk mendukung kebutuhan bisnis dan organisasi sejak 2016.</p>
+                <h2>
+                    @if (str_contains($content['intro_title'], $content['intro_highlight']))
+                        {{ \Illuminate\Support\Str::before($content['intro_title'], $content['intro_highlight']) }}<span>{{ $content['intro_highlight'] }}</span>{{ \Illuminate\Support\Str::after($content['intro_title'], $content['intro_highlight']) }}
+                    @else
+                        {{ $content['intro_title'] }}
+                    @endif
+                </h2>
+                <p>{{ $content['intro_description'] }}</p>
                 <a href="{{ route('about') }}" class="arrow-link">
-                    Pelajari Lebih Lanjut
+                    {{ $content['intro_link'] }}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
             </div>
         </div>
 
         <div class="feature-grid">
-            <div class="feature-card">
-                <div class="number">01</div>
-                <h3>Profesional</h3>
-                <p>Dikerjakan oleh tim yang profesional dan berpengalaman di berbagai domain teknologi.</p>
-            </div>
-            <div class="feature-card">
-                <div class="number">02</div>
-                <h3>Inovatif</h3>
-                <p>Menggunakan teknologi modern untuk menghasilkan solusi yang tepat sasaran dan terukur.</p>
-            </div>
-            <div class="feature-card">
-                <div class="number">03</div>
-                <h3>Terpercaya</h3>
-                <p>Mengutamakan kepercayaan dan hubungan jangka panjang dengan setiap mitra kami.</p>
-            </div>
+            @foreach ($features as $feature)
+                <div class="feature-card">
+                    <div class="number">{{ $feature['number'] }}</div>
+                    <h3>{{ $feature['title'] }}</h3>
+                    <p>{{ $feature['description'] }}</p>
+                </div>
+            @endforeach
         </div>
     </section>
 
-    {{-- ================= LAYANAN ================= --}}
     <div class="section-bg-soft" style="border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);">
         <section class="section">
             <div class="section-header">
-                <span class="eyebrow">LAYANAN KAMI</span>
-                <h2>Solusi Lengkap untuk<br>Kebutuhan <span>Digital</span> Anda</h2>
-                <p>Dari pengembangan sistem hingga infrastruktur jaringan, kami siap mendukung transformasi digital Anda.</p>
+                <span class="eyebrow">{{ $content['services_eyebrow'] }}</span>
+                <h2>
+                    {{ $content['services_title_line_1'] }}<br>
+                    @if (str_contains($content['services_title_line_2'], $content['services_highlight']))
+                        {{ \Illuminate\Support\Str::before($content['services_title_line_2'], $content['services_highlight']) }}<span>{{ $content['services_highlight'] }}</span>{{ \Illuminate\Support\Str::after($content['services_title_line_2'], $content['services_highlight']) }}
+                    @else
+                        {{ $content['services_title_line_2'] }}
+                    @endif
+                </h2>
+                <p>{{ $content['services_description'] }}</p>
             </div>
 
             <div class="service-grid">
-                <div class="service-card">
-                    <h3>Sistem Informasi &amp; Web</h3>
-                    <p>Pengembangan aplikasi web dan sistem informasi manajemen yang disesuaikan dengan kebutuhan organisasi.</p>
-                    <ul class="service-list">
-                        <li>Portal Satu Data</li>
-                        <li>SIMKES &amp; e-Health</li>
-                        <li>Sistem Manajemen Desa</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <h3>Command Center &amp; Monitoring</h3>
-                    <p>Pusat kendali dan pemantauan terintegrasi untuk pengambilan keputusan berbasis data secara real-time.</p>
-                    <ul class="service-list">
-                        <li>Dashboard Eksekutif</li>
-                        <li>Monitoring Geospasial</li>
-                        <li>Analitik Data Real-time</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <h3>Cloud Server &amp; DevOps</h3>
-                    <p>Pengelolaan infrastruktur cloud dan otomasi deployment untuk performa dan keandalan sistem yang optimal.</p>
-                    <ul class="service-list">
-                        <li>Cloud Hosting &amp; VPS</li>
-                        <li>CI/CD Pipeline</li>
-                        <li>Backup &amp; Recovery</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <h3>Tanda Tangan Elektronik</h3>
-                    <p>Solusi penandatanganan dokumen digital yang aman, sah secara hukum, dan terintegrasi dengan sistem yang ada.</p>
-                    <ul class="service-list">
-                        <li>TTE Tersertifikasi</li>
-                        <li>Verifikasi Dokumen</li>
-                        <li>Integrasi Sistem</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <h3>Infrastruktur Jaringan &amp; CCTV</h3>
-                    <p>Perancangan dan instalasi jaringan komputer serta sistem pengawasan CCTV untuk keamanan lingkungan Anda.</p>
-                    <ul class="service-list">
-                        <li>Instalasi Jaringan LAN/WAN</li>
-                        <li>CCTV &amp; Keamanan</li>
-                        <li>Pemeliharaan Berkala</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <h3>Konsultasi IT</h3>
-                    <p>Pendampingan strategis dalam perencanaan, implementasi, dan evaluasi teknologi informasi untuk institusi Anda.</p>
-                    <ul class="service-list">
-                        <li>Audit Sistem IT</li>
-                        <li>Perencanaan Strategis</li>
-                        <li>Pelatihan SDM</li>
-                    </ul>
-                </div>
+                @foreach ($services as $service)
+                    <div class="service-card">
+                        <h3>{{ $service['title'] }}</h3>
+                        <p>{{ $service['description'] }}</p>
+                        <ul class="service-list">
+                            @foreach ($service['bullets'] as $bullet)
+                                <li>{{ $bullet }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endforeach
             </div>
         </section>
     </div>
 
-    {{-- ================= STATISTIK ================= --}}
     <section class="section">
         <div class="section-header-row">
             <div class="section-header">
-                <span class="eyebrow">PENCAPAIAN KAMI</span>
-                <h2>Angka yang<br><span>Berbicara</span></h2>
-                <p>Sejak 2016, kami terus bertumbuh dan memberikan dampak nyata bagi mitra.</p>
+                <span class="eyebrow">{{ $content['achievement_eyebrow'] }}</span>
+                <h2>{{ $content['achievement_title_line_1'] }}<br><span>{{ $content['achievement_title_line_2'] }}</span></h2>
+                <p>{{ $content['achievement_description'] }}</p>
             </div>
         </div>
 
         <div class="home-stat-grid">
-            <div class="home-stat-card">
-                <div class="home-stat-number">10+</div>
-                <div class="home-stat-label">Tahun Pengalaman</div>
-                <div class="home-stat-desc">Berdiri sejak 2016 dan terus berkembang</div>
-            </div>
-            <div class="home-stat-card">
-                <div class="home-stat-number">28+</div>
-                <div class="home-stat-label">Mitra Instansi</div>
-                <div class="home-stat-desc">Pemda, Polres, RS, Universitas &amp; lebih</div>
-            </div>
-            <div class="home-stat-card">
-                <div class="home-stat-number">25+</div>
-                <div class="home-stat-label">Solusi &amp; Produk IT</div>
-                <div class="home-stat-desc">Sistem informasi, monitoring, infrastruktur</div>
-            </div>
-            <div class="home-stat-card">
-                <div class="home-stat-number">100%</div>
-                <div class="home-stat-label">Komitmen Layanan</div>
-                <div class="home-stat-desc">Dukungan purna jual dan pemeliharaan aktif</div>
-            </div>
+            @foreach ($achievementStats as $stat)
+                <div class="home-stat-card">
+                    <div class="home-stat-number">{{ $stat['value'] }}</div>
+                    <div class="home-stat-label">{{ $stat['label'] }}</div>
+                    <div class="home-stat-desc">{{ $stat['description'] }}</div>
+                </div>
+            @endforeach
         </div>
     </section>
 
-    {{-- ================= PROYEK UNGGULAN ================= --}}
     <div class="section-bg-soft" style="border-top:1px solid var(--rule);">
         <section class="section">
             <div class="section-header-row">
                 <div class="section-header">
-                    <span class="eyebrow">PROYEK UNGGULAN</span>
-                    <h2>Karya <span>Terbaik</span> Kami</h2>
-                    <p>Beberapa proyek yang telah kami selesaikan dan memberikan nilai nyata bagi klien.</p>
+                    <span class="eyebrow">{{ $content['home_projects_eyebrow'] }}</span>
+                    <h2>
+                        @if (str_contains($content['home_projects_title'], $content['home_projects_highlight']))
+                            {{ \Illuminate\Support\Str::before($content['home_projects_title'], $content['home_projects_highlight']) }}<span>{{ $content['home_projects_highlight'] }}</span>{{ \Illuminate\Support\Str::after($content['home_projects_title'], $content['home_projects_highlight']) }}
+                        @else
+                            {{ $content['home_projects_title'] }}
+                        @endif
+                    </h2>
+                    <p>{{ $content['home_projects_description'] }}</p>
                 </div>
                 <a href="{{ route('project') }}" class="arrow-link">
-                    Lihat Semua Proyek
+                    {{ $content['home_projects_link'] }}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
             </div>
 
             <div class="project-grid">
-                <div class="project-card">
-                    <span class="project-tag">SISTEM INFORMASI</span>
-                    <h3>Portal Satu Data Jember</h3>
-                    <p>Platform integrasi data pemerintah daerah Kabupaten Jember yang menghubungkan seluruh OPD dalam satu ekosistem data terpadu.</p>
-                    <div class="project-meta">
-                        <span>Pemkab Jember</span>
-                        <span>2022</span>
+                @foreach ($projects as $project)
+                    <div class="project-card">
+                        @if ($project->image_path)
+                            <img class="project-card-image" src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->image_path) }}" alt="{{ $project->title }}">
+                        @endif
+                        <span class="project-tag">{{ $categoryLabels[$project->category] ?? strtoupper($project->category) }}</span>
+                        <h3>{{ $project->title }}</h3>
+                        <p>{{ $project->description }}</p>
+                        <div class="project-meta">
+                            <span>{{ $project->client }}</span>
+                            <span>{{ $project->year }}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="project-card">
-                    <span class="project-tag">MONITORING</span>
-                    <h3>Command Center Polres</h3>
-                    <p>Pusat komando dan kendali terintegrasi berbasis GIS untuk pemantauan situasi keamanan dan koordinasi lapangan secara real-time.</p>
-                    <div class="project-meta">
-                        <span>Polres Jember</span>
-                        <span>2023</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <span class="project-tag">E-HEALTH</span>
-                    <h3>SIMKES Rumah Sakit</h3>
-                    <p>Sistem informasi manajemen kesehatan komprehensif yang mengintegrasikan rekam medis, farmasi, laboratorium, dan keuangan rumah sakit.</p>
-                    <div class="project-meta">
-                        <span>Dinas Kesehatan</span>
-                        <span>2023</span>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </section>
     </div>
 
-    {{-- ================= TESTIMONI ================= --}}
     <section class="section">
         <div class="section-header centered">
-            <span class="eyebrow">TESTIMONI</span>
-            <h2>Apa Kata <span>Mitra</span> Kami</h2>
-            <p>Kepercayaan mitra adalah bukti nyata komitmen kami dalam setiap proyek.</p>
+            <span class="eyebrow">{{ $content['testimonials_eyebrow'] }}</span>
+            <h2>
+                @if (str_contains($content['testimonials_title'], $content['testimonials_highlight']))
+                    {{ \Illuminate\Support\Str::before($content['testimonials_title'], $content['testimonials_highlight']) }}<span>{{ $content['testimonials_highlight'] }}</span>{{ \Illuminate\Support\Str::after($content['testimonials_title'], $content['testimonials_highlight']) }}
+                @else
+                    {{ $content['testimonials_title'] }}
+                @endif
+            </h2>
+            <p>{{ $content['testimonials_description'] }}</p>
         </div>
 
         <div class="testi-grid">
-            <div class="testi-card">
-                <div class="testi-stars">★★★★★</div>
-                <p>"Sistem yang dibangun Bima Technologies sangat membantu operasional kami. Responsif, mudah digunakan, dan tim teknisnya sangat profesional dalam memberikan solusi."</p>
-                <div class="testi-author">
-                    <div class="testi-avatar">DS</div>
-                    <div>
-                        <strong>Dinas Sosial</strong>
-                        <span>Kabupaten Jember</span>
+            @foreach ($testimonials as $testimonial)
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p>"{{ $testimonial['quote'] }}"</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">{{ $testimonial['initials'] }}</div>
+                        <div>
+                            <strong>{{ $testimonial['name'] }}</strong>
+                            <span>{{ $testimonial['location'] }}</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="testi-card">
-                <div class="testi-stars">★★★★★</div>
-                <p>"Integrasi sistem kami menjadi jauh lebih baik setelah bekerja sama dengan CV Bima. Mereka memahami kebutuhan kami dan memberikan solusi yang tepat sasaran."</p>
-                <div class="testi-author">
-                    <div class="testi-avatar">PJ</div>
-                    <div>
-                        <strong>Polres Jember</strong>
-                        <span>Jawa Timur</span>
-                    </div>
-                </div>
-            </div>
-            <div class="testi-card">
-                <div class="testi-stars">★★★★★</div>
-                <p>"Pelayanan cepat dan hasil memuaskan. Tim Bima Technologies selalu siap membantu kapanpun kami membutuhkan dukungan teknis, bahkan di luar jam kerja."</p>
-                <div class="testi-author">
-                    <div class="testi-avatar">RS</div>
-                    <div>
-                        <strong>Rumah Sakit Daerah</strong>
-                        <span>Mitra Sejak 2021</span>
-                    </div>
-                </div>
-            </div>
+            @endforeach
         </div>
     </section>
-
 @endsection

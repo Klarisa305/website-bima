@@ -2,44 +2,44 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Partner;
+use App\Models\Project;
+use App\Services\SiteContentService;
+use Illuminate\View\View;
+
 class PageController extends Controller
 {
-    /**
-     * Halaman Utama (Home)
-     */
-    public function home()
+    public function home(SiteContentService $content): View
     {
-        return view('pages.home');
+        return view('pages.home', [
+            'content' => $content->page('home'),
+            'projects' => Project::query()->featured()->orderBy('sort_order')->limit(3)->get(),
+            'partners' => Partner::query()->orderBy('sort_order')->get(),
+        ]);
     }
 
-    /**
-     * Halaman Tentang Perusahaan (About)
-     */
-    public function about()
+    public function about(SiteContentService $content): View
     {
-        return view('pages.about');
+        return view('pages.about', ['content' => $content->page('about')]);
     }
 
-    /**
-     * Halaman Daftar Project
-     */
-    public function project()
+    public function project(SiteContentService $content): View
     {
-        return view('pages.project');
+        return view('pages.project', [
+            'content' => $content->page('project'),
+            'projects' => Project::query()->orderBy('sort_order')->orderBy('title')->get(),
+        ]);
     }
 
-    /**
-     * Halaman Mitra Kerja Sama (Partnership)
-     */
-    public function kerjasama()
+    public function kerjasama(SiteContentService $content): View
     {
-        return view('pages.kerjasama');
+        return view('pages.kerjasama', [
+            'content' => $content->page('kerjasama'),
+            'partners' => Partner::query()->orderBy('sort_order')->orderBy('name')->get(),
+        ]);
     }
 
-    /**
-     * Halaman Kontak Perusahaan
-     */
-    public function contact()
+    public function contact(): View
     {
         return view('pages.contact');
     }

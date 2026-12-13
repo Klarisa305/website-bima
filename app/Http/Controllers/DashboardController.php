@@ -2,20 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Partner;
+use App\Models\Project;
+use Illuminate\View\View;
+
 class DashboardController extends Controller
 {
-    /**
-     * Tampilan Dashboard Utama
-     */
-    public function index()
+    public function index(): View
     {
-        return view('dashboard.index');
+        return view('dashboard.index', [
+            'projectCount' => Project::query()->count(),
+            'partnerCount' => Partner::query()->count(),
+        ]);
     }
 
-    /**
-     * Tampilan Halaman Upload / Kelola Dokumen
-     */
-    public function dokumen()
+    public function dokumen(): View
     {
         return view('dashboard.dokumen');
     }

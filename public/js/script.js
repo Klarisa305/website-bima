@@ -3,79 +3,24 @@
 // SYSTEM JAVASCRIPT (Laravel & Standalone Compatible)
 // =====================================================
 
-// =====================================================
-// LOGIN STATUS
-// =====================================================
-const isLogin = localStorage.getItem("isLogin");
+const sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+const sidebarOverlay = document.querySelector(".cms-sidebar-overlay");
 
-// =====================================================
-// LOGIN
-// =====================================================
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm) {
-    loginForm.addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        const username = document.getElementById("username").value.trim();
-        const password = document.getElementById("password").value;
-        const message = document.getElementById("loginMessage");
-
-        // =====================================
-        // LOGIN DEMO
-        // =====================================
-        if (username === "admin" && password === "12345") {
-            localStorage.setItem("isLogin", "true");
-            localStorage.setItem("username", username);
-
-            message.textContent = "✓ Login berhasil. Mengarahkan ke dashboard...";
-            message.className = "login-message success-text";
-
-            setTimeout(function() {
-                window.location.href = window.location.pathname.includes(".html")
-                    ? "dashboard.html"
-                    : "/dashboard";
-            }, 700);
-        } else {
-            message.textContent = "Username atau password salah.";
-            message.className = "login-message error-text";
-        }
-    });
+function closeSidebar() {
+    document.body.classList.remove("cms-sidebar-open");
 }
 
-// =====================================================
-// NAMA USER DASHBOARD
-// =====================================================
-const welcomeUser = document.getElementById("welcomeUser");
+sidebarToggle?.addEventListener("click", function() {
+    document.body.classList.toggle("cms-sidebar-open");
+});
 
-if (welcomeUser) {
-    const username = localStorage.getItem("username");
-    if (username) {
-        welcomeUser.textContent = username;
+sidebarOverlay?.addEventListener("click", closeSidebar);
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeSidebar();
     }
-}
-
-// =====================================================
-// LOGOUT
-// =====================================================
-function logout() {
-    const confirmLogout = confirm("Apakah kamu yakin ingin logout?");
-    if (!confirmLogout) {
-        return;
-    }
-
-    const confirmAgain = confirm("Kamu akan keluar dari dashboard dan harus login kembali. Lanjutkan?");
-    if (!confirmAgain) {
-        return;
-    }
-
-    localStorage.removeItem("isLogin");
-    localStorage.removeItem("username");
-
-    window.location.href = window.location.pathname.includes(".html")
-        ? "login.html"
-        : "/login";
-}
+});
 
 // =====================================================
 // DOKUMEN
