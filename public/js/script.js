@@ -395,11 +395,118 @@ function initNavbarIndicator() {
 }
 
 // =====================================================
+// ANIMASI REVEAL SAAT SCROLL
+// =====================================================
+function initRevealAnimations() {
+    const items = Array.from(document.querySelectorAll(".reveal"));
+    if (items.length === 0) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion) {
+        items.forEach(function(item) {
+            item.classList.add("is-visible");
+        });
+        return;
+    }
+
+    document.documentElement.classList.add("js");
+
+    let ticking = false;
+
+    function revealVisibleItems() {
+        const viewportHeight = window.innerHeight;
+
+        items.forEach(function(item) {
+            if (item.classList.contains("is-visible")) return;
+
+            if (item.getBoundingClientRect().top < viewportHeight * 0.9) {
+                item.classList.add("is-visible");
+            }
+        });
+
+        ticking = false;
+    }
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(revealVisibleItems);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    revealVisibleItems();
+}
+
+// =====================================================
+// ANIMASI ANGKA STATISTIK
+// =====================================================
+function initStatCounters() {
+    const numbers = document.querySelectorAll(".hero-stat-num, .home-stat-number");
+    if (numbers.length === 0) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function animate(element) {
+        if (element.dataset.counted === "1") return;
+        element.dataset.counted = "1";
+
+        const raw = element.textContent.trim();
+        const match = raw.match(/^([^\d]*)([\d.,]+)(.*)$/);
+        if (!match) return;
+
+        const prefix = match[1];
+        const suffix = match[3];
+        const target = parseFloat(match[2].replace(/[.,]/g, ""));
+
+        if (reduceMotion || !Number.isFinite(target) || target === 0) return;
+
+        const duration = 1500;
+        const start = performance.now();
+
+        function step(now) {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            element.textContent = prefix + Math.round(target * eased).toLocaleString("id-ID") + suffix;
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                element.textContent = raw;
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    if (!("IntersectionObserver" in window)) {
+        numbers.forEach(animate);
+        return;
+    }
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            animate(entry.target);
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.6 });
+
+    numbers.forEach(function(number) {
+        observer.observe(number);
+    });
+}
+
+// =====================================================
 // LOAD DOKUMEN SAAT DASHBOARD DIBUKA
 // =====================================================
 document.addEventListener("DOMContentLoaded", function() {
     initNavbarScroll();
     initNavbarIndicator();
+    initRevealAnimations();
+    initStatCounters();
     renderDocuments();
 });
 

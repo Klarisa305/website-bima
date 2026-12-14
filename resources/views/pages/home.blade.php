@@ -2,6 +2,8 @@
 
 @section('title', 'Home - CV BIMA TECHNOLOGIES')
 
+@section('body_class', 'page-home page-blue')
+
 @section('content')
     @php
         $heroStats = [];
@@ -53,6 +55,9 @@
     @endphp
 
     <div class="hero-region">
+        <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+
         <div class="hero">
             <div class="hero-topline">
                 <span>{{ $content['hero_kicker_left'] }}</span>
@@ -75,7 +80,29 @@
                 </div>
             </div>
 
-            <div class="hero-stats">
+            <div class="hero-showcase reveal">
+                <figure class="hero-photo hero-photo--main">
+                    <img src="{{ asset('image/home-hero.jpg') }}" alt="Tim CV Bima Technologies sedang berdiskusi" loading="eager" decoding="async">
+                    <figcaption class="hero-photo-badge">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>
+                            <strong>{{ $heroStats[0]['value'] }}</strong>
+                            {{ $heroStats[0]['label'] }}
+                        </span>
+                    </figcaption>
+                </figure>
+
+                <div class="hero-showcase-side">
+                    <figure class="hero-photo hero-photo--sm">
+                        <img src="{{ asset('image/home-team.jpg') }}" alt="Kolaborasi developer mengerjakan proyek" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="hero-photo hero-photo--sm">
+                        <img src="{{ asset('image/home-dashboard.jpg') }}" alt="Tampilan dashboard sistem informasi" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+            </div>
+
+            <div class="hero-stats reveal" style="--reveal-delay: 120ms">
                 @foreach ($heroStats as $stat)
                     <div class="hero-stat">
                         <div class="hero-stat-num">{{ $stat['value'] }}</div>
@@ -110,10 +137,10 @@
 
     <section class="section">
         <div class="about-intro-grid">
-            <div class="about-intro-label">
+            <div class="about-intro-label reveal">
                 <span class="eyebrow">{{ $content['intro_eyebrow'] }}</span>
             </div>
-            <div class="about-intro-content">
+            <div class="about-intro-content reveal" style="--reveal-delay: 80ms">
                 <h2>
                     @if (str_contains($content['intro_title'], $content['intro_highlight']))
                         {{ \Illuminate\Support\Str::before($content['intro_title'], $content['intro_highlight']) }}<span>{{ $content['intro_highlight'] }}</span>{{ \Illuminate\Support\Str::after($content['intro_title'], $content['intro_highlight']) }}
@@ -127,11 +154,18 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
             </div>
+            <figure class="about-intro-media reveal" style="--reveal-delay: 160ms">
+                <img src="{{ asset('image/home-office.jpg') }}" alt="Suasana kantor dan kolaborasi tim CV Bima Technologies" loading="lazy" decoding="async">
+                <figcaption class="media-badge">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    {{ $content['feature_1_title'] }}
+                </figcaption>
+            </figure>
         </div>
 
         <div class="feature-grid">
             @foreach ($features as $feature)
-                <div class="feature-card">
+                <div class="feature-card reveal" style="--reveal-delay: {{ $loop->index * 90 }}ms">
                     <div class="number">{{ $feature['number'] }}</div>
                     <h3>{{ $feature['title'] }}</h3>
                     <p>{{ $feature['description'] }}</p>
@@ -142,7 +176,7 @@
 
     <div class="section-bg-soft" style="border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);">
         <section class="section">
-            <div class="section-header">
+            <div class="section-header reveal">
                 <span class="eyebrow">{{ $content['services_eyebrow'] }}</span>
                 <h2>
                     {{ $content['services_title_line_1'] }}<br>
@@ -157,7 +191,7 @@
 
             <div class="service-grid">
                 @foreach ($services as $service)
-                    <div class="service-card">
+                    <div class="service-card reveal" style="--reveal-delay: {{ $loop->index * 70 }}ms">
                         <h3>{{ $service['title'] }}</h3>
                         <p>{{ $service['description'] }}</p>
                         <ul class="service-list">
@@ -173,7 +207,7 @@
 
     <section class="section">
         <div class="section-header-row">
-            <div class="section-header">
+            <div class="section-header reveal">
                 <span class="eyebrow">{{ $content['achievement_eyebrow'] }}</span>
                 <h2>{{ $content['achievement_title_line_1'] }}<br><span>{{ $content['achievement_title_line_2'] }}</span></h2>
                 <p>{{ $content['achievement_description'] }}</p>
@@ -182,7 +216,7 @@
 
         <div class="home-stat-grid">
             @foreach ($achievementStats as $stat)
-                <div class="home-stat-card">
+                <div class="home-stat-card reveal" style="--reveal-delay: {{ $loop->index * 80 }}ms">
                     <div class="home-stat-number">{{ $stat['value'] }}</div>
                     <div class="home-stat-label">{{ $stat['label'] }}</div>
                     <div class="home-stat-desc">{{ $stat['description'] }}</div>
@@ -194,7 +228,7 @@
     <div class="section-bg-soft" style="border-top:1px solid var(--rule);">
         <section class="section">
             <div class="section-header-row">
-                <div class="section-header">
+                <div class="section-header reveal">
                     <span class="eyebrow">{{ $content['home_projects_eyebrow'] }}</span>
                     <h2>
                         @if (str_contains($content['home_projects_title'], $content['home_projects_highlight']))
@@ -213,7 +247,7 @@
 
             <div class="project-grid">
                 @foreach ($projects as $project)
-                    <div class="project-card">
+                    <div class="project-card reveal" style="--reveal-delay: {{ $loop->index * 80 }}ms">
                         @if ($project->image_path)
                             <img class="project-card-image" src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->image_path) }}" alt="{{ $project->title }}">
                         @endif
@@ -231,7 +265,7 @@
     </div>
 
     <section class="section">
-        <div class="section-header centered">
+        <div class="section-header centered reveal">
             <span class="eyebrow">{{ $content['testimonials_eyebrow'] }}</span>
             <h2>
                 @if (str_contains($content['testimonials_title'], $content['testimonials_highlight']))
@@ -245,7 +279,7 @@
 
         <div class="testi-grid">
             @foreach ($testimonials as $testimonial)
-                <div class="testi-card">
+                <div class="testi-card reveal" style="--reveal-delay: {{ $loop->index * 80 }}ms">
                     <div class="testi-stars">★★★★★</div>
                     <p>"{{ $testimonial['quote'] }}"</p>
                     <div class="testi-author">
