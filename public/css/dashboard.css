@@ -312,6 +312,17 @@ body {
     background: var(--preview-background);
 }
 
+.cms-content-image-preview {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: 190px;
+    border: 1px solid var(--cms-border);
+    border-radius: 8px;
+    background: #fff;
+    object-fit: cover;
+}
+
 .cms-logo-preview {
     display: block;
     width: auto;

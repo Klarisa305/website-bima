@@ -2,6 +2,7 @@
 
 use App\Models\Partner;
 use App\Models\Project;
+use App\Models\SiteContent;
 use App\Models\SiteTheme;
 use App\Models\User;
 use App\Services\SiteContentService;
@@ -96,6 +97,66 @@ it('updates page content and displays the saved value on the public site', funct
     ]);
 
     $this->get(route('home'))->assertOk()->assertSeeText('Membangun Masa Depan');
+});
+
+it('updates home images from the content editor and displays them on the home page', function () {
+    Storage::fake('public');
+    $this->actingAs(User::factory()->create(['is_admin' => true]));
+
+    $values = app(SiteContentService::class)->page('home');
+
+    $this->put(route('dashboard.content.update', 'home'), [
+        'content' => [
+            ...$values,
+            'home_hero_image' => UploadedFile::fake()->image('hero.jpg'),
+            'home_intro_image' => UploadedFile::fake()->image('office.png'),
+        ],
+    ])->assertRedirect();
+
+    $heroPath = SiteContent::query()->where('page', 'home')->where('content_key', 'home_hero_image')->value('value');
+    $introPath = SiteContent::query()->where('page', 'home')->where('content_key', 'home_intro_image')->value('value');
+
+    Storage::disk('public')->assertExists($heroPath);
+    Storage::disk('public')->assertExists($introPath);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee(Storage::disk('public')->url($heroPath), false)
+        ->assertSee(Storage::disk('public')->url($introPath), false);
+
+    $this->put(route('dashboard.content.update', 'home'), [
+        'content' => [
+            ...$values,
+            'home_hero_image' => UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+        ],
+    ])->assertSessionHasErrors('content.home_hero_image');
+
+    $values = app(SiteContentService::class)->page('home');
+
+    $this->put(route('dashboard.content.update', 'home'), [
+        'content' => [
+            ...$values,
+            'home_hero_image' => UploadedFile::fake()->image('hero-new.jpg'),
+        ],
+    ])->assertRedirect();
+
+    $newHeroPath = SiteContent::query()->where('page', 'home')->where('content_key', 'home_hero_image')->value('value');
+
+    expect($newHeroPath)->not->toBe($heroPath);
+    Storage::disk('public')->assertMissing($heroPath);
+    Storage::disk('public')->assertExists($newHeroPath);
+
+    $this->put(route('dashboard.content.update', 'home'), [
+        'content' => $values,
+        'reset' => ['home_hero_image' => '1'],
+    ])->assertRedirect();
+
+    $this->assertDatabaseHas('site_contents', [
+        'page' => 'home',
+        'content_key' => 'home_hero_image',
+        'value' => 'image/home-hero.jpg',
+    ]);
+    Storage::disk('public')->assertMissing($newHeroPath);
 });
 
 it('validates and saves the website theme colors', function () {

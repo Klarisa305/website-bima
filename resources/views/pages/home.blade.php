@@ -6,6 +6,9 @@
 
 @section('content')
     @php
+        $imageUrl = static fn (string $path): string => str_starts_with($path, 'image/')
+            ? asset($path)
+            : \Illuminate\Support\Facades\Storage::disk('public')->url($path);
         $heroStats = [];
         $achievementStats = [];
         $features = [];
@@ -82,7 +85,7 @@
 
             <div class="hero-showcase reveal">
                 <figure class="hero-photo hero-photo--main">
-                    <img src="{{ asset('image/home-hero.jpg') }}" alt="Tim CV Bima Technologies sedang berdiskusi" loading="eager" decoding="async">
+                    <img src="{{ $imageUrl($content['home_hero_image']) }}" alt="Tim CV Bima Technologies sedang berdiskusi" loading="eager" decoding="async">
                     <figcaption class="hero-photo-badge">
                         <span class="pulse-dot" aria-hidden="true"></span>
                         <span>
@@ -94,10 +97,10 @@
 
                 <div class="hero-showcase-side">
                     <figure class="hero-photo hero-photo--sm">
-                        <img src="{{ asset('image/home-team.jpg') }}" alt="Kolaborasi developer mengerjakan proyek" loading="lazy" decoding="async">
+                        <img src="{{ $imageUrl($content['home_hero_team_image']) }}" alt="Kolaborasi developer mengerjakan proyek" loading="lazy" decoding="async">
                     </figure>
                     <figure class="hero-photo hero-photo--sm">
-                        <img src="{{ asset('image/home-dashboard.jpg') }}" alt="Tampilan dashboard sistem informasi" loading="lazy" decoding="async">
+                        <img src="{{ $imageUrl($content['home_hero_dashboard_image']) }}" alt="Tampilan dashboard sistem informasi" loading="lazy" decoding="async">
                     </figure>
                 </div>
             </div>
@@ -155,7 +158,7 @@
                 </a>
             </div>
             <figure class="about-intro-media reveal" style="--reveal-delay: 160ms">
-                <img src="{{ asset('image/home-office.jpg') }}" alt="Suasana kantor dan kolaborasi tim CV Bima Technologies" loading="lazy" decoding="async">
+                <img src="{{ $imageUrl($content['home_intro_image']) }}" alt="Suasana kantor dan kolaborasi tim CV Bima Technologies" loading="lazy" decoding="async">
                 <figcaption class="media-badge">
                     <span class="pulse-dot" aria-hidden="true"></span>
                     {{ $content['feature_1_title'] }}

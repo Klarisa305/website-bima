@@ -13,7 +13,7 @@
         <a class="btn btn-outline-secondary" href="{{ route('home') }}" target="_blank" rel="noopener">Lihat Website</a>
     </div>
 
-    <form method="POST" action="{{ route('dashboard.content.update', $page) }}">
+    <form method="POST" action="{{ route('dashboard.content.update', $page) }}" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -27,7 +27,31 @@
                         @foreach ($fields as $key => $field)
                             <div class="{{ $field['type'] === 'textarea' ? 'col-12' : 'col-md-6' }}">
                                 <label class="form-label" for="content-{{ $key }}">{{ $field['label'] }}</label>
-                                @if ($field['type'] === 'textarea')
+                                @if ($field['type'] === 'image')
+                                    @php
+                                        $currentImage = $content[$key];
+                                        $currentImageUrl = str_starts_with($currentImage, 'image/')
+                                            ? asset($currentImage)
+                                            : \Illuminate\Support\Facades\Storage::disk('public')->url($currentImage);
+                                    @endphp
+                                    <div class="mb-2">
+                                        <img class="cms-content-image-preview" src="{{ $currentImageUrl }}" alt="Pratinjau {{ $field['label'] }}">
+                                    </div>
+                                    <input
+                                        class="form-control @error('content.'.$key) is-invalid @enderror"
+                                        type="file"
+                                        id="content-{{ $key }}"
+                                        name="content[{{ $key }}]"
+                                        accept="image/jpeg,image/png,image/webp"
+                                    >
+                                    <small class="form-hint">Unggah gambar baru untuk mengganti gambar ini. Maksimal 5 MB. Biarkan kosong untuk mempertahankan gambar saat ini.</small>
+                                    @if ($currentImage !== $field['default'])
+                                        <label class="form-check mt-2">
+                                            <input class="form-check-input" type="checkbox" name="reset[{{ $key }}]" value="1">
+                                            <span class="form-check-label">Kembali ke gambar bawaan</span>
+                                        </label>
+                                    @endif
+                                @elseif ($field['type'] === 'textarea')
                                     <textarea
                                         class="form-control @error('content.'.$key) is-invalid @enderror"
                                         id="content-{{ $key }}"

@@ -27,6 +27,12 @@ return [
         'home' => [
             'label' => 'Home',
             'sections' => [
+                'Gambar Home' => $fields([
+                    'home_hero_image' => ['Gambar utama hero', 'image/home-hero.jpg', 'image'],
+                    'home_hero_team_image' => ['Gambar hero — tim', 'image/home-team.jpg', 'image'],
+                    'home_hero_dashboard_image' => ['Gambar hero — dashboard', 'image/home-dashboard.jpg', 'image'],
+                    'home_intro_image' => ['Gambar bagian tentang kami', 'image/home-office.jpg', 'image'],
+                ]),
                 'Hero' => $fields([
                     'hero_kicker_left' => ['Teks pembuka kiri', 'PROFESSIONAL • INNOVATIVE • TRUSTED', 'text'],
                     'hero_kicker_right' => ['Teks pembuka kanan', 'EST. 2016 · JEMBER, JAWA TIMUR', 'text'],
